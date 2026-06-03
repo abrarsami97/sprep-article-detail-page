@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-border: var(--border);
+
+  --font-display: "Helvetica Neue", "Arial Black", "Hanken Grotesk", "Inter", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  --background: #FCFAF7;        /* Artistic Flair background */
+  --surface: #FFFFFF;           /* Crisp clean card surface */
+  --foreground: #0F172A;        /* Deep modern charcoal black/slate */
+  --muted-foreground: #64748B;   /* Slate gray muted text */
+  --primary: #F27D26;           /* Artistic Warm Coral Orange */
+  --border: rgba(15, 23, 42, 0.08); /* Transparent subtle border */
+}
+
+/* Custom UI styling matching the Sprep brand system with Artistic Flair overrides */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--primary);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  padding: 0.85rem 1.75rem;
+  border-radius: 9999px;
+  transition: all 0.2s ease-out;
+  box-shadow: 0 4px 14px rgba(242, 125, 38, 0.15);
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.btn-primary:hover {
+  background-color: #e06c16; /* Moderately darker artistic orange */
+  opacity: 0.95;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(242, 125, 38, 0.22);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.vlabel {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: var(--primary);
+}
+
+/* Fluid responsive layout utilities */
+.prose-link {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(242, 125, 38, 0.4);
+  transition: text-decoration-color 0.2s ease;
+}
+
+.prose-link:hover {
+  text-decoration-color: var(--primary);
+}
+
+/* Keyframe animations */
+@keyframes fade-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-rise {
+  opacity: 0;
+  animation: fade-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-rise-delay {
+  opacity: 0;
+  animation: fade-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+  animation-fill-mode: both;
+}
+
+.animate-fade-rise-more {
+  opacity: 0;
+  animation: fade-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  animation-fill-mode: both;
+}
